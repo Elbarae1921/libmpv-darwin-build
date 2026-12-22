@@ -14,7 +14,7 @@ index 1111111..2222222 100644
                             'video/out/mac/metal_layer.swift')
      sources += files('video/out/vulkan/context_mac.m')
  endif
-+ios_moltenvk = darwin and features['vulkan'] and not features['cocoa']
++ios_moltenvk = darwin and features['vulkan']
 +features += {'ios-moltenvk': ios_moltenvk}
 +if features['ios-moltenvk']
 +    add_languages('objc', native: false)
