@@ -13,8 +13,10 @@ Heavily inspired by [Homebrew](https://github.com/Homebrew/brew) and
 only (`macos-universal-video-hdr`). It holds everything `video-default` holds,
 plus what mpv's `vo=gpu-next` needs on Vulkan, for HDR output in EDR:
 
-- mpv 0.42.0 (`gpu-context=macvk`, `videotoolbox-pl`), with FFmpeg 8.0.3, which
-  it requires. The other flavors keep upstream's mpv 0.36.0 and FFmpeg 6.0.
+- mpv 0.42.0 (`gpu-context=macvk` and `moltenvk`, `videotoolbox-pl`), with
+  FFmpeg 8.0.3, which it requires. Every FFmpeg decoder is in, with
+  VideoToolbox for H.264, HEVC, AV1, VP9 and the MPEG formats (VP9 hangs on
+  some Intel Macs, FFmpeg ticket #9599: leave vp9 out of `hwdec-codecs` there). The other flavors keep upstream's mpv 0.36.0 and FFmpeg 6.0.
 - libplacebo 7.387.0 (`Placebo.framework`), Vulkan only, with Dolby Vision
   reshaping.
 - shaderc 2026.4, linked statically into libplacebo for runtime shader

@@ -264,8 +264,7 @@ video_default_options = [
 # this hwaccel off the regular `vp9` decoder (onto a separate decoder that is
 # never enabled), so the `vp9` decoder there decodes in software. That avoids
 # the VideoToolbox VP9 hang on Intel Macs (FFmpeg ticket #9599). `hdr` builds
-# FFmpeg 8 without that patch, so it must not enable the hwaccel at all, which
-# gives it the same effective behavior.
+# FFmpeg 8 without that patch and does enable the hwaccel (see hdr_options).
 video_default_vp9_hwaccel_options = [
     '--enable-hwaccel=vp9_videotoolbox',
 ]
@@ -320,7 +319,11 @@ endif
 # Synker's `hdr`: every decoder, parser, demuxer, protocol and bitstream
 # filter, as `full` has (Dolby TrueHD and PGS above all), with the VideoToolbox
 # hwaccels named one by one rather than `--enable-hwaccels`: `default`'s list,
-# AV1 (FFmpeg 7.1 and later), and never vp9 (FFmpeg ticket #9599, see above).
+# AV1 (FFmpeg 7.1 and later), and VP9. VP9 sits on the regular `vp9` decoder
+# here, as in upstream FFmpeg, so it is in hardware wherever mpv's hwdec-codecs
+# names vp9 (its default). The Intel Mac hang (FFmpeg ticket #9599) is left to
+# the app: Synker takes vp9 out of hwdec-codecs on Intel Macs. (`full`, which
+# Synker used before, had VP9 in hardware through `--enable-hwaccels`.)
 hdr_options = [
     '--enable-decoders',
     '--enable-parsers',
@@ -340,6 +343,7 @@ hdr_options = [
     '--enable-hwaccel=mpeg2_videotoolbox',
     '--enable-hwaccel=mpeg4_videotoolbox',
     '--enable-hwaccel=av1_videotoolbox',
+    '--enable-hwaccel=vp9_videotoolbox',
 ]
 
 # components
