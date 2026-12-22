@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "mydia/**"
+      - "synker/**"
     tags:
       - "*"
   pull_request:
@@ -26,7 +27,6 @@ jobs:
       matrix:
         platform:
           - macos
-          - ios
     permissions:
       contents: write
     steps:
@@ -122,6 +122,19 @@ jobs:
           strings "${AVCODEC}" | grep -q -- '--enable-hwaccel=hevc_videotoolbox'
           if strings "${AVCODEC}" | grep 'vp9_videotoolbox'; then
             echo "Avcodec enables the vp9_videotoolbox hwaccel"
+            exit 1
+          fi
+          # Synker: every decoder, so Dolby TrueHD and PGS, and AV1 in hardware
+          strings "${AVCODEC}" | grep -q -- '--enable-decoders'
+          strings "${AVCODEC}" | grep -q -- '--enable-hwaccel=av1_videotoolbox'
+          # Decoder names, not codec descriptors (`truehd` is both, and the
+          # descriptor exists without the decoder): `--enable-decoders` above
+          # stands for TrueHD.
+          for DECODER in pgssub libdav1d; do
+            strings "${AVCODEC}" | grep -q -x -- "${DECODER}" || { echo "Avcodec lacks the ${DECODER} decoder"; exit 1; }
+          done
+          if strings "${AVCODEC}" | grep -- '--disable-decoder='; then
+            echo "Avcodec disables a decoder"
             exit 1
           fi
           if otool -L "${MPV}" | grep -i vulkan; then

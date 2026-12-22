@@ -317,17 +317,40 @@ if variant == 'video'
     options += video_common_options
 endif
 
+# Synker's `hdr`: every decoder, parser, demuxer, protocol and bitstream
+# filter, as `full` has (Dolby TrueHD and PGS above all), with the VideoToolbox
+# hwaccels named one by one rather than `--enable-hwaccels`: `default`'s list,
+# AV1 (FFmpeg 7.1 and later), and never vp9 (FFmpeg ticket #9599, see above).
+hdr_options = [
+    '--enable-decoders',
+    '--enable-parsers',
+    '--enable-demuxers',
+    '--enable-protocols',
+    '--enable-bsfs',
+
+    # filters
+    '--enable-filter=overlay',
+    '--enable-filter=equalizer',
+
+    # hwaccels
+    '--enable-hwaccel=h263_videotoolbox',
+    '--enable-hwaccel=h264_videotoolbox',
+    '--enable-hwaccel=hevc_videotoolbox',
+    '--enable-hwaccel=mpeg1_videotoolbox',
+    '--enable-hwaccel=mpeg2_videotoolbox',
+    '--enable-hwaccel=mpeg4_videotoolbox',
+    '--enable-hwaccel=av1_videotoolbox',
+]
+
 # components
-# `hdr` ships the same FFmpeg components as `default`; only mpv's video output
-# and the FFmpeg version differ.
-if flavor == 'default' or flavor == 'hdr'
+if flavor == 'default'
     options += audio_default_options
     if variant == 'video'
         options += video_default_options
-        if flavor == 'default'
-            options += video_default_vp9_hwaccel_options
-        endif
+        options += video_default_vp9_hwaccel_options
     endif
+elif flavor == 'hdr'
+    options += hdr_options
 elif flavor == 'full'
     options += audio_full_options
     if variant == 'video'
