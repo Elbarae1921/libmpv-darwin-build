@@ -120,13 +120,12 @@ jobs:
           AVCODEC=$(echo Avcodec.xcframework/macos-*/Avcodec.framework/Versions/A/Avcodec)
           strings "${AVCODEC}" | grep -o -- '--enable-hwaccel=[a-z0-9_]*' | sort -u
           strings "${AVCODEC}" | grep -q -- '--enable-hwaccel=hevc_videotoolbox'
-          if strings "${AVCODEC}" | grep 'vp9_videotoolbox'; then
-            echo "Avcodec enables the vp9_videotoolbox hwaccel"
-            exit 1
-          fi
-          # Synker: every decoder, so Dolby TrueHD and PGS, and AV1 in hardware
+          # Synker: every decoder, so Dolby TrueHD and PGS, and AV1 and VP9 in
+          # hardware (VP9 as Synker's v0.6.0 `video-full` had it; the app keeps
+          # it off on Intel Macs, FFmpeg ticket #9599)
           strings "${AVCODEC}" | grep -q -- '--enable-decoders'
           strings "${AVCODEC}" | grep -q -- '--enable-hwaccel=av1_videotoolbox'
+          strings "${AVCODEC}" | grep -q -- '--enable-hwaccel=vp9_videotoolbox'
           # Decoder names, not codec descriptors (`truehd` is both, and the
           # descriptor exists without the decoder): `--enable-decoders` above
           # stands for TrueHD.
