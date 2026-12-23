@@ -39,6 +39,10 @@ mpv in this flavor carries `patches/mpv-mac-wid-embed.patch`: with `--wid`
 set to the address of an `NSView`, the mac video output (`gpu-context=macvk`)
 adds its view inside that host view instead of opening a window.
 
+`patches/mpv-pgs-cropped-video.patch` places Blu-ray (PGS) subtitles on the
+disc's full frame when the video had its black bars cropped off. Unpatched, mpv
+shrinks that frame to the cropped height, so the text is smaller and too high.
+
 ### Releasing
 
 CI cannot run the smoke test: on GitHub's macOS runners mpv crashes in Apple's

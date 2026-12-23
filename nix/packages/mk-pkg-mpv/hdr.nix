@@ -81,12 +81,15 @@ let
   };
   # mpv-mac-wid-embed.patch: macOS `--wid` NSView embedding (`gpu-context=macvk`).
   # mpv-ios-moltenvk.patch: iOS `--wid` CAMetalLayer Vulkan context (`gpu-context=moltenvk`).
+  # mpv-pgs-cropped-video.patch: PGS on a video whose black bars were cropped off
+  # is placed on the disc's full frame, not shrunk and raised into the picture.
   patchedSource = pkgs.runCommand "${pname}-patched-source-${variant}-${flavor}-${version}" { } ''
     cp -r ${src} src
     chmod -R u+w src
     cd src
     patch -p1 <${../../../patches/mpv-mac-wid-embed.patch}
     patch -p1 <${../../../patches/mpv-ios-moltenvk.patch}
+    patch -p1 <${../../../patches/mpv-pgs-cropped-video.patch}
     cd -
     cp -r src $out
   '';
